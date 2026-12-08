@@ -15,9 +15,7 @@ RemoteNetworkRoute remoteNetworkRoute(List<ConnectivityResult> interfaces) {
 
 /// Interface hints only; ICE validates actual reachability and the selected path.
 List<remote.RemoteTransportMode> transportsForRemoteRoute(RemoteNetworkRoute route) =>
-    route == RemoteNetworkRoute.remote
-    ? const [remote.RemoteTransportMode.p2p, remote.RemoteTransportMode.turn, remote.RemoteTransportMode.relay]
-    : remote.RemoteTransportMode.values;
+    const [remote.RemoteTransportMode.relay]; // force relay only: skip p2p/turn 12s probe
 
 Future<RemoteNetworkRoute> resolveRemoteNetworkRoute() async {
   try {
