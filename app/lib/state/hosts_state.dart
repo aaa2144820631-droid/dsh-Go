@@ -512,6 +512,7 @@ final relayBackendProvider = Provider<RelayBackend>((ref) {
     secrets: ref.watch(secretStoreProvider),
     serverUrl: ref.watch(relayServerProvider),
     clientVersion: AppInfo.version.split('+').first,
+    direct: false, // force relay: skip 12s standalone p2p/turn probe
     // flutter_webrtc has no HarmonyOS implementation: straight to the relay,
     // not two handshakes that fail on the way there.
     peerConnector: ref.watch(webRtcAvailableProvider) ? flutterPeerConnector : null,
